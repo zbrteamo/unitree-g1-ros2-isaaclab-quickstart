@@ -39,6 +39,9 @@ python3 scripts/audit_onnx_and_deploy_yaml.py \
 ---
 
 **Accelerating an Isaac Lab or MuJoCo sim-to-real deployment on Unitree G1 EDU?**
+[Unitree G1 Isaac Lab Sim-to-Real Coaching Guide](https://www.lllrobots.com/en/insights/unitree-g1-isaac-lab-sim2real-coaching.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart) ·
+[G1 EDU ROS 2 & SDK2 Onboarding Service](https://www.lllrobots.com/en/services/unitree-g1-edu-ros2-sdk2-onboarding.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart) ·
+[Buy Unitree G1 EDU with Onboarding](https://www.lllrobots.com/en/products/g1-edu.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart) ·
 [GUMA Robotics English Hub](https://www.lllrobots.com/en/?utm_source=github&utm_medium=repo_docs&utm_campaign=g1_ros2_quickstart) ·
 [Request Sim-to-Real Coaching / Quote](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=repo_docs&utm_campaign=g1_ros2_quickstart) ·
 [Full Movens-Zero Sim-to-Real Guide](https://www.lllrobots.com/en/insights/movens-zero-unitree-g1-safe-motion-sim2real-guide.html?utm_source=github&utm_medium=repo_docs&utm_campaign=g1_ros2_quickstart) ·

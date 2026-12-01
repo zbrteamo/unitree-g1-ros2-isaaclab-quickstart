@@ -40,6 +40,12 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 ## 3. Full English Guides, Live 3D Demo & Engineering Contact
 
+- **1-on-1 Unitree G1 EDU ROS 2 & SDK2 Onboarding Service**: <https://www.lllrobots.com/en/services/unitree-g1-edu-ros2-sdk2-onboarding.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
+
+- **Unitree G1 Isaac Lab Sim-to-Real Tutorial & Developer Support**: <https://www.lllrobots.com/en/insights/unitree-g1-isaac-lab-sim2real-coaching.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
+
+- **Buy Unitree G1 EDU with 1-on-1 Engineering Onboarding**: <https://www.lllrobots.com/en/products/g1-edu.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
+
 - **GUMA Robotics English Hub**: <https://www.lllrobots.com/en/?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart>
 
 - **Request Itemized Unitree Hardware Quote or 1-on-1 Onboarding**: <https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart>
