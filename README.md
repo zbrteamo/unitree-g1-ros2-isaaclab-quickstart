@@ -50,6 +50,8 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 - **Request Itemized Unitree Hardware Quote or 1-on-1 Onboarding**: <https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart>
 
+- **Unitree G1 vs. G1+ vs. G1-EDU vs. G1-Comp Buying Guide**: <https://www.lllrobots.com/en/insights/unitree-g1-plus-edu-comp-buying-guide.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
+
 - **Deep Reference Guides**: [High-Level vs. Low-Level SDK2 Safety](https://www.lllrobots.com/en/insights/unitree-sdk2-high-level-vs-low-level-control-safety-checklist.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [G1 CycloneDDS & JetPack 6 Hardening](https://www.lllrobots.com/en/docs/g1-cyclonedds-jp6-unipwn-security-hardening.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [Movens-Zero Sim-to-Real Gates](https://www.lllrobots.com/en/insights/movens-zero-unitree-g1-safe-motion-sim2real-guide.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart)
 
 - **Interactive Online 3D System Demo & Shanghai Showroom**: [3D System Demo](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [GUMA Robotics Shanghai Showroom](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · WhatsApp Business: [+86 199 0379 9558](https://wa.me/8619903799558)
