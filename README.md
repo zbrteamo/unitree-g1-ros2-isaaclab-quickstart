@@ -28,6 +28,8 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 ## 2. Companion Repository & Honest Engineering Boundaries
 
+- **Awesome Unitree Master Index (5-Repo Cluster)**: See [awesome-unitree-sdk2-ros2](https://github.com/zbrteamo/awesome-unitree-sdk2-ros2) for all 19 verified official `unitreerobotics/*` repositories, all 5 hardware comparison matrices, and 24 English engineering guides.
+
 - Companion R1-7a SDK & hand-eye calibration toolkit (UniCalib v0.2.1 + fail-closed auditor + unit tests): <https://github.com/zbrteamo/unitree-r1-7a-hand-eye-calibration>
 
 - **Companion Go2 EDU ROS 2 Starter**: See [unitree-go2-edu-ros2-starter](https://github.com/zbrteamo/unitree-go2-edu-ros2-starter) for the Go2 AIR/PRO/EDU selection matrix, safe read-only ROS 2 topic probes, and CycloneDDS troubleshooting.
