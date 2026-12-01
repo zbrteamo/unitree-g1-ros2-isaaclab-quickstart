@@ -24,6 +24,8 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 ## 2. Companion Repository & Honest Engineering Boundaries
 
+- Companion Go2 EDU ROS 2 starter (AIR/PRO/EDU matrix + read-only topic probes + CycloneDDS troubleshooting): <https://github.com/zbrteamo/unitree-go2-edu-ros2-starter>
+
 - **Companion Repo (Procurement & Multi-Model Checklists)**: See [unitree-dev-onboarding-notes](https://github.com/zbrteamo/unitree-dev-onboarding-notes) for the 5-trim G1 buying guide, cross-model ROS 2 matrix (R1, H2-X, B2, As2, Dex5-1), and agent pre-flight templates.
 
 - **Unlocked EDU Trim Requirement**: Low-level `rt/lowcmd` control, CycloneDDS development, and RL policy deployment require an unlocked EDU-class trim (such as Unitree G1 EDU); the standard consumer Unitree G1 does not expose the low-level SDK.
