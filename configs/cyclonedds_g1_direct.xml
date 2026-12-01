@@ -1,0 +1,13 @@
+<!-- cyclonedds_g1_direct.xml
+     Pin CycloneDDS 0.10.2 to the wired Ethernet NIC connected to your Unitree G1 EDU (192.168.123.x).
+     Replace "enp3s0" with your actual interface name from `ip -br link`. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="enp3s0" priority="default" multicast="default" />
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+    </General>
+  </Domain>
+</CycloneDDS>

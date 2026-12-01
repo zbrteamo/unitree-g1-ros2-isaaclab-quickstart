@@ -1,0 +1,23 @@
+# docker-compose.ros2-humble-bridge.yml
+# Host-networked ROS 2 Humble + CycloneDDS 0.10.2 bridge for Ubuntu 24.04 / ROS 2 Jazzy developer laptops
+# talking to a physical Unitree G1 EDU over direct wired Ethernet (192.168.123.x).
+services:
+  unitree_g1_humble_bridge:
+    image: ros:humble-ros-base
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - ROS_DOMAIN_ID=0
+      - CYCLONEDDS_URI=file:///workspace/configs/cyclonedds_g1_direct.xml
+    volumes:
+      - ..:/workspace:rw
+    working_dir: /workspace
+    command: >
+      bash -c "
+        apt-get update && apt-get install -y --no-install-recommends ros-humble-rmw-cyclonedds-cpp iproute2 &&
+        source /opt/ros/humble/setup.bash &&
+        exec bash
+      "

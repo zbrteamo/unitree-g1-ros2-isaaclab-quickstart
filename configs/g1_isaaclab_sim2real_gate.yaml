@@ -1,0 +1,24 @@
+# g1_isaaclab_sim2real_gate.yaml
+# Minimum pre-flight safety and domain-randomization baseline for Unitree G1 EDU sim-to-real runs.
+robot_profile: "unitree_g1_29dof"
+expected_dof: 29
+
+yaml_alignment_check:
+  verify_joint_order_against_firmware: true
+  waist_action_scale_max: 0.25          # prevents waist scaling instability (unitree_rl_mjlab#32)
+  ankle_torque_headroom_ratio: 0.75     # preserves >=25% transient ankle torque margin (unitree_rl_mjlab#68)
+
+sim_domain_randomization:
+  engine: "Isaac Lab + MuJoCo / SONIC v1.1"
+  friction_range: [0.45, 1.15]
+  actuator_delay_ms: [0, 15]
+  payload_mass_perturbation_pct: 10
+  reject_on_self_collision: true
+
+hardware_failsafe:
+  overhead_gantry_required_for_first_run: true
+  auto_damping_tilt_deg: 60.0
+  auto_damping_duration_sec: 0.30
+  damping_lock_enabled: true
+  independent_estop_channel: true
+  incident_log_fsync: true

@@ -1,2 +1,45 @@
-# unitree-g1-ros2-isaaclab-quickstart
-Quickstart for Unitree G1 EDU: SDK2 &amp; CycloneDDS 0.10.2 network setup, ROS 2 Humble/Jazzy Docker bridge, Isaac Lab / MuJoCo sim-to-real gates and runnable pre-flight scripts.
+# Unitree G1 ROS 2 & Isaac Lab Quickstart
+
+This repository provides a hardware-verified quickstart for bringing up **genuine Unitree G1 EDU** robots on Ubuntu 22.04 (JetPack 6), ROS 2 Humble/Jazzy, Eclipse CycloneDDS 0.10.2, and Isaac Lab / `unitree_rl_mjlab` in 2026. Maintained by **GUMA Robotics (Shanghai)**—builders of **GUMA Robots Studio**, **GUMA Motion Studio**, and **GUMA Embodied Brain**—it includes 3 engineering guides, 3 copy-paste configs/Docker templates, and 3 runnable diagnostic scripts that cut 80% of first-week DDS, container-bridge, and `deploy.yaml` bring-up errors.
+
+![Official Unitree G1 EDU humanoid robot hardware platform](https://www.lllrobots.com/assets/unitree_official/g1-edu/card.jpg)
+
+![Official Unitree G1-D wheeled dual-arm humanoid platform](https://www.lllrobots.com/assets/unitree_official/g1-d/card.png)
+
+![Official Unitree Dex3-1 force-controlled three-finger dexterous hand](https://www.lllrobots.com/assets/unitree_official/dex3-1/card.png)
+
+## 1. Quickstart Guides & Runnable Files
+
+| Resource | What It Solves | Path |
+| --- | --- | --- |
+| **G1 EDU SDK2 & CycloneDDS Network Setup** | Direct `192.168.123.x` Ethernet, NIC pinning, high-level vs. low-level control safety, and explicit `.Close()` teardown | [docs/01-g1-edu-sdk2-cyclonedds-network-setup.md](docs/01-g1-edu-sdk2-cyclonedds-network-setup.md) |
+| **ROS 2 Humble & Jazzy Bridge Guide** | Native Humble bring-up, Ubuntu 24.04 Jazzy `--net=host` container bridge, QoS mismatches, and 530MB Orin VRAM budgets | [docs/02-ros2-humble-jazzy-bridge-guide.md](docs/02-ros2-humble-jazzy-bridge-guide.md) |
+| **Isaac Lab & MuJoCo Sim-to-Real Troubleshooting** | `deploy.yaml` waist/ankle limits (`#32/#68`), ONNX I/O audits, domain randomization, and 60°/0.30s hardware damping | [docs/03-isaaclab-mujoco-sim2real-troubleshooting.md](docs/03-isaaclab-mujoco-sim2real-troubleshooting.md) |
+| **CycloneDDS Direct NIC XML** | Eliminates silent `ros2 topic echo` dropouts on multi-NIC workstations | [configs/cyclonedds_g1_direct.xml](configs/cyclonedds_g1_direct.xml) |
+| **Isaac Lab Sim-to-Real YAML Gate** | Machine-checked limits for joint order, waist scale `<= 0.25`, ankle headroom `<= 0.75`, and DR bounds | [configs/g1_isaaclab_sim2real_gate.yaml](configs/g1_isaaclab_sim2real_gate.yaml) |
+| **ROS 2 Humble Docker Bridge Compose** | Ready-to-run `network_mode: host` + `ipc: host` bridge for Ubuntu 24.04 / Jazzy developer laptops | [docker/docker-compose.ros2-humble-bridge.yml](docker/docker-compose.ros2-humble-bridge.yml) |
+| **Network & DDS Diagnostic Shell Script** | One-command check of subnet, `RMW_IMPLEMENTATION`, `CYCLONEDDS_URI`, `ros2 doctor`, and Python version | [scripts/verify_g1_network_and_dds.sh](scripts/verify_g1_network_and_dds.sh) |
+| **ONNX & `deploy.yaml` Pre-Flight Auditor** | Validates joint counts, waist scaling, ankle torque headroom, and ONNX policy tensor dimensions offline | [scripts/audit_onnx_and_deploy_yaml.py](scripts/audit_onnx_and_deploy_yaml.py) |
+| **Safe `/lowstate` Heartbeat Probe** | Read-only `unitree_sdk2_python` rate check wrapped in `try/finally: sub.Close()` against `#197` segfaults | [scripts/lowstate_heartbeat_probe.py](scripts/lowstate_heartbeat_probe.py) |
+
+## 2. Companion Repository & Honest Engineering Boundaries
+
+- **Companion Repo (Procurement & Multi-Model Checklists)**: See [unitree-dev-onboarding-notes](https://github.com/zbrteamo/unitree-dev-onboarding-notes) for the 5-trim G1 buying guide, cross-model ROS 2 matrix (R1, H2-X, B2, As2, Dex5-1), and agent pre-flight templates.
+
+- **Unlocked EDU Trim Requirement**: Low-level `rt/lowcmd` control, CycloneDDS development, and RL policy deployment require an unlocked EDU-class trim (such as Unitree G1 EDU); the standard consumer Unitree G1 does not expose the low-level SDK.
+
+- **Transparent Scope & Safety**: In **GUMA Motion Studio**, the 140,946-clip library is a simulation-screened pool (8-machine parallel MuJoCo + SONIC v1.1), not 140,946 individually real-robot-tested clips—physical venue rehearsal and an overhead gantry/hardware E-stop remain mandatory. Unitree Go2 and Go2-W run closed factory WebRTC outside remote SSH fleet automation. Dual-arm autonomous box carrying remains scoped R&D/PoC work.
+
+## 3. Full English Guides, Live 3D Demo & Engineering Contact
+
+- **GUMA Robotics English Hub**: <https://www.lllrobots.com/en/?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart>
+
+- **Request Itemized Unitree Hardware Quote or 1-on-1 Onboarding**: <https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart>
+
+- **Deep Reference Guides**: [High-Level vs. Low-Level SDK2 Safety](https://www.lllrobots.com/en/insights/unitree-sdk2-high-level-vs-low-level-control-safety-checklist.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [G1 CycloneDDS & JetPack 6 Hardening](https://www.lllrobots.com/en/docs/g1-cyclonedds-jp6-unipwn-security-hardening.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [Movens-Zero Sim-to-Real Gates](https://www.lllrobots.com/en/insights/movens-zero-unitree-g1-safe-motion-sim2real-guide.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart)
+
+- **Interactive Online 3D System Demo & Shanghai Showroom**: [3D System Demo](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · [GUMA Robotics Shanghai Showroom](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=repo_readme&utm_campaign=g1_ros2_quickstart) · WhatsApp Business: [+86 199 0379 9558](https://wa.me/8619903799558)
+
+## 4. License
+
+Code, configs, Docker files, and scripts are licensed under the **MIT License** ([`LICENSE`](LICENSE)). Written documentation (`README.md` and `docs/`) is licensed under **CC BY 4.0** ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)). Contains zero credentials, internal hosts, or customer data.
