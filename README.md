@@ -8,7 +8,11 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 ![Official Unitree Dex3-1 force-controlled three-finger dexterous hand](https://www.lllrobots.com/assets/unitree_official/dex3-1/card.png)
 
-## 1. Quickstart Guides & Runnable Files
+## 1. Visual Architecture Diagrams & Quickstart Matrix
+
+![Unitree G1 SDK2 & Trim Selection Matrix](assets/diagram_01_g1_sdk2_matrix.webp)
+
+![GUMA Robotics Global Hardware & 1-on-1 Coaching Flow](assets/diagram_02_guma_global_coaching_flow.webp)
 
 | Resource | What It Solves | Path |
 | --- | --- | --- |
@@ -17,14 +21,14 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 | **Isaac Lab & MuJoCo Sim-to-Real Troubleshooting** | `deploy.yaml` waist/ankle limits (`#32/#68`), ONNX I/O audits, domain randomization, and 60°/0.30s hardware damping | [docs/03-isaaclab-mujoco-sim2real-troubleshooting.md](docs/03-isaaclab-mujoco-sim2real-troubleshooting.md) |
 | **CycloneDDS Direct NIC XML** | Eliminates silent `ros2 topic echo` dropouts on multi-NIC workstations | [configs/cyclonedds_g1_direct.xml](configs/cyclonedds_g1_direct.xml) |
 | **Isaac Lab Sim-to-Real YAML Gate** | Machine-checked limits for joint order, waist scale `<= 0.25`, ankle headroom `<= 0.75`, and DR bounds | [configs/g1_isaaclab_sim2real_gate.yaml](configs/g1_isaaclab_sim2real_gate.yaml) |
-| **ROS 2 Humble Docker Bridge Compose** | Ready-to-run `network_mode: host` + `ipc: host` bridge for Ubuntu 24.04 / Jazzy developer laptops | [docker/docker-compose.ros2-humble-bridge.yml](docker/docker-compose.ros2-humble-bridge.yml) |
+| **ROS 2 Humble Host-Network Bring-Up Compose** | Host-networked (`network_mode: host`, `ipc: host`) ROS 2 Humble bring-up shell for Ubuntu 24.04 / Jazzy developer laptops (does not include a cross-distro relay node) | [docker/docker-compose.ros2-humble-bridge.yml](docker/docker-compose.ros2-humble-bridge.yml) |
 | **Network & DDS Diagnostic Shell Script** | One-command check of subnet, `RMW_IMPLEMENTATION`, `CYCLONEDDS_URI`, `ros2 doctor`, and Python version | [scripts/verify_g1_network_and_dds.sh](scripts/verify_g1_network_and_dds.sh) |
-| **ONNX & `deploy.yaml` Pre-Flight Auditor** | Validates joint counts, waist scaling, ankle torque headroom, and ONNX policy tensor dimensions offline | [scripts/audit_onnx_and_deploy_yaml.py](scripts/audit_onnx_and_deploy_yaml.py) |
+| **Fail-Closed ONNX & `deploy.yaml` Auditor (+ Tests)** | Rejects missing fields, 23-vs-29 DoF mismatches, unsafe waist/ankle scaling, and missing `onnx` dependency | [scripts/audit_onnx_and_deploy_yaml.py](scripts/audit_onnx_and_deploy_yaml.py) · [tests](scripts/test_audit_onnx_and_deploy_yaml.py) |
 | **Safe `/lowstate` Heartbeat Probe** | Read-only `unitree_sdk2_python` rate check wrapped in `try/finally: sub.Close()` against `#197` segfaults | [scripts/lowstate_heartbeat_probe.py](scripts/lowstate_heartbeat_probe.py) |
 
 ## 2. Companion Repository & Honest Engineering Boundaries
 
-- Companion Go2 EDU ROS 2 starter (AIR/PRO/EDU matrix + read-only topic probes + CycloneDDS troubleshooting): <https://github.com/zbrteamo/unitree-go2-edu-ros2-starter>
+- **Companion Go2 EDU ROS 2 Starter**: See [unitree-go2-edu-ros2-starter](https://github.com/zbrteamo/unitree-go2-edu-ros2-starter) for the Go2 AIR/PRO/EDU selection matrix, safe read-only ROS 2 topic probes, and CycloneDDS troubleshooting.
 
 - **Companion Repo (Procurement & Multi-Model Checklists)**: See [unitree-dev-onboarding-notes](https://github.com/zbrteamo/unitree-dev-onboarding-notes) for the 5-trim G1 buying guide, cross-model ROS 2 matrix (R1, H2-X, B2, As2, Dex5-1), and agent pre-flight templates.
 

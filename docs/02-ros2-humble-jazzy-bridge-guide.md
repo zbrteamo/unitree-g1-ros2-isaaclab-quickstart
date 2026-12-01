@@ -17,11 +17,13 @@
 | **Cross-Distro Relay (Humble <-> Jazzy)** | Dedicated Humble DDS bridge node translating `unitree_hg` to standard ROS 2 messages | Match `BEST_EFFORT` vs. `RELIABLE` QoS explicitly on sensor and state topics | Silent subscriber drop on QoS mismatch -> inspect with `ros2 topic info -v /lowstate` |
 | **Onboard Perception Co-Residency** | Jetson Orin (JetPack 6) running perception alongside locomotion | Quantized TensorRT engines; CPU/GPU pinning separated from control loop | Unquantized PyTorch OOM / thermal throttling -> budget <= 530MB VRAM as in **GUMA Robots Studio** |
 
-## 2. Launching the Ubuntu 24.04 / Jazzy Host Bridge Container
+## 2. Launching the Host-Networked ROS 2 Humble Bring-Up Shell
+
+> **Honest scope:** `docker-compose.ros2-humble-bridge.yml` starts an interactive host-networked ROS 2 Humble bring-up shell with `rmw_cyclonedds_cpp` pre-installed so Ubuntu 24.04 laptops can run Humble tools directly against the robot subnet. It does **not** implement an automated Humble-to-Jazzy topic relay or bundle `unitree_ros2` messages—build/source `unitree_ros2` inside the mounted `/workspace` before echoing custom `unitree_hg` types.
 
 1. **Edit the robot NIC name** in [`configs/cyclonedds_g1_direct.xml`](../configs/cyclonedds_g1_direct.xml) (`enp3s0` by default) to match your wired `192.168.123.x` Ethernet port.
 
-2. **Start the host-networked Humble container**:
+2. **Start the host-networked Humble bring-up container**:
 
 ```bash
 docker compose -f docker/docker-compose.ros2-humble-bridge.yml run --rm unitree_g1_humble_bridge bash
