@@ -42,6 +42,10 @@ This repository provides a hardware-verified quickstart for bringing up **genuin
 
 ## 3. Full English Guides, Live 3D Demo & Engineering Contact
 
+- **Get an itemized Unitree G1 EDU quote + 1-on-1 engineering onboarding**: <https://www.lllrobots.com/en/contact.html?source=g1-edu&utm_source=github&utm_medium=readme&utm_campaign=unitree_g1_ros2_isaaclab_quickstart&utm_content=readme>
+
+- **Download Verified `v1.0.0` Release Assets (Compatibility CSV, Real Auditor Output & Checklist)**: <https://github.com/zbrteamo/unitree-g1-ros2-isaaclab-quickstart/releases/tag/v1.0.0>
+
 - **1-on-1 Unitree G1 EDU ROS 2 & SDK2 Onboarding Service**: <https://www.lllrobots.com/en/services/unitree-g1-edu-ros2-sdk2-onboarding.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
 
 - **Unitree G1 Isaac Lab Sim-to-Real Tutorial & Developer Support**: <https://www.lllrobots.com/en/insights/unitree-g1-isaac-lab-sim2real-coaching.html?utm_source=github&utm_medium=referral&utm_campaign=g1_ros2_quickstart>
