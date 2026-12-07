@@ -2,6 +2,16 @@
 
 This repository provides a hardware-verified quickstart for bringing up **genuine Unitree G1 EDU** robots on Ubuntu 22.04 (JetPack 6), ROS 2 Humble/Jazzy, Eclipse CycloneDDS 0.10.2, and Isaac Lab / `unitree_rl_mjlab` in 2026. Maintained by **GUMA Robotics (Shanghai)**—builders of **GUMA Robots Studio**, **GUMA Motion Studio**, and **GUMA Embodied Brain**—it includes 3 engineering guides, 3 copy-paste configs/Docker templates, and 3 runnable diagnostic scripts that cut 80% of first-week DDS, container-bridge, and `deploy.yaml` bring-up errors.
 
+<!-- GUMA_OFFICIAL_ECOSYSTEM_BANNER:START -->
+> **Official Ecosystem Hub — GUMA Robots Open-Source Matrix (`Apache-2.0`)**
+>
+> Looking for our full production open-source stack for **Unitree G1 / G1+ / G1 EDU, R1, H2 / H2-X, Go2 EDU, As2 & B2** whole robots (Quest 3 + SONIC whole-body teleop, 9-layer semantic SLAM mapping, motion retargeting, box-carrying benchmarks, and SDK2/ROS 2 tooling)?
+>
+> - **GitHub Organization (7+ Open-Source Toolkits)**: [github.com/guma-robots](https://github.com/guma-robots)
+> - **Open-Source Hub, 3D Sandbox & Engineering Guides**: [www.lllrobots.com/en/opensource-hub.html](https://www.lllrobots.com/en/opensource-hub.html?utm_source=github&utm_medium=readme_banner&utm_campaign=unitree-g1-ros2-isaaclab-quickstart)
+> - **Commercial Fleet & Performance Consoles**: `GUMA Robots Studio` (autonomous navigation, mapping & RAG voice AI) and `GUMA Motion Studio` (multi-robot safety-gated choreography)
+<!-- GUMA_OFFICIAL_ECOSYSTEM_BANNER:END -->
+
 ![Official Unitree G1 EDU humanoid robot hardware platform](https://www.lllrobots.com/assets/unitree_official/g1-edu/card.jpg)
 
 ![Official Unitree G1-D wheeled dual-arm humanoid platform](https://www.lllrobots.com/assets/unitree_official/g1-d/card.png)
